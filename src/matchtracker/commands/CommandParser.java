@@ -19,13 +19,8 @@ import matchtracker.model.Phase;
 import matchtracker.model.Side;
 import matchtracker.model.StatType;
 
-// Turns a line typed during the game into a Command.
-//   fk home                 free kick to the home team, time taken from the clock
-//   throw away @27          throw-in to the away team in the 27th minute
-//   goal home Farrell @45+2 goal in the 2nd minute of first-half additional time
-//   yellow away 8 dissent @38
-//   ht | 2h | ft            half time, second half kicks off, full time
-//   stats | timeline | cards | undo | help | quit
+// Turns a typed line into a Command, e.g.
+//   fk home | throw away @27 | goal home Farrell @45+2 | yellow away 8 dissent
 public class CommandParser {
 
     // Supplies the match time from the clock when the user does not type one (@minute)
@@ -108,11 +103,8 @@ public class CommandParser {
         return new RecordStat(type, side, time);
     }
 
-    // Understands "27", "45+2" and "90+3".
-    //   45+2 / 90+3  -> additional time in the first / second half
-    //   1 to 45      -> always the first half
-    //   46 and up    -> belongs to the half being played: 47 typed during the first half is 45+2',
-    //                   47 typed during the second half is 47'
+    // "27", "45+2" or "90+3". 1 to 45 is always the first half.
+    // Anything over 45 belongs to the half being played.
     private MatchTime toMatchTime(String text) throws InvalidCommandException {
         int plus = text.indexOf('+');
         if (plus >= 0) {

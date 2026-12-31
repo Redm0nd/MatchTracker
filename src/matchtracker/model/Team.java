@@ -6,8 +6,7 @@ import java.util.List;
 import matchtracker.exceptions.MatchStateException;
 
 // FEATURE: class
-// FEATURE: encapsulation - every field is private. The counters can only go up or down by one
-// through add() and remove(), and can never go below zero.
+// FEATURE: encapsulation - private fields, changed only through add() and remove()
 public class Team {
 
     private final String name;

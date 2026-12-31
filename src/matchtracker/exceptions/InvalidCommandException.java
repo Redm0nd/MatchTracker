@@ -1,8 +1,7 @@
 package matchtracker.exceptions;
 
-// FEATURE: CHECKED exception - extends Exception.
-// The compiler forces callers to either catch it or declare it with 'throws'.
-// Used for typing mistakes during a game, which the user can recover from by typing again.
+// FEATURE: CHECKED exception - extends Exception
+// For typing mistakes, which the user can fix by typing again.
 public class InvalidCommandException extends Exception {
 
     public InvalidCommandException(String message) {

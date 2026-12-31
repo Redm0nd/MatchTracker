@@ -6,9 +6,8 @@ import matchtracker.model.Phase;
 import matchtracker.model.Side;
 import matchtracker.model.StatType;
 
-// FEATURE: sealed interface - only the records below may implement it.
-// That lets a switch over a Command be checked by the compiler as covering every case.
-// FEATURE: records - each command is a small immutable carrier of what the user typed
+// FEATURE: sealed interface - only the records below may implement it
+// FEATURE: records - one per kind of command
 public sealed interface Command
         permits Command.RecordStat, Command.RecordGoal, Command.RecordCard, Command.Whistle,
                 Command.Undo, Command.Show, Command.Quit {

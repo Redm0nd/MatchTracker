@@ -2,21 +2,14 @@ package matchtracker.java27;
 
 import matchtracker.model.StatType;
 
-// EXTRA MARKS: Java 27 preview features.
-// Everything in this file needs JDK 27 and the --enable-preview flag at BOTH compile time and run time:
-//   javac --release 27 --enable-preview ...
-//   java  --enable-preview ...
-// Without the flag javac stops with:
-//   "primitive patterns are a preview feature and are disabled by default"
+// Java 27 preview features. Needs --enable-preview to compile and to run.
 public final class Java27Features {
 
     private Java27Features() {
     }
 
-    // JEP 532: Primitive Types in Patterns, instanceof and switch (preview)
-    // 1. A switch on an int can now use TYPE PATTERNS with guards ("case int m when ...").
-    //    Before this, an int switch could only match constants (case 45 ->).
-    //    Constants and patterns can be mixed in the same switch.
+    // JEP 532: primitive types in patterns, instanceof and switch (preview)
+    // 1. switch on an int with a constant, a type pattern and a guard
     public static String stoppageNote(int addedMinutes) {
         return switch (addedMinutes) {
             case 0 -> "normal time";
@@ -25,9 +18,7 @@ public final class Java27Features {
         };
     }
 
-    // 2. instanceof now works with primitive types. It is true only when the value
-    //    converts to the target type with no loss of information, so it replaces
-    //    the manual check: if (share == (int) share) { int whole = (int) share; ... }
+    // 2. instanceof with a primitive: true only if the value fits with nothing lost
     public static String shareText(int part, int total) {
         double share = total == 0 ? 0 : 100.0 * part / total;
         if (share instanceof int whole) {
@@ -45,8 +36,7 @@ public final class Java27Features {
     }
 
     // JEP 531: Lazy Constants (preview)
-    // The help text is built the FIRST time get() is called, then never again,
-    // and the JVM can treat it as a constant from then on.
+    // Built the first time get() is called, then never again.
     private static final LazyConstant<String> HELP = LazyConstant.of(Java27Features::buildHelp);
 
     private static String buildHelp() {

@@ -5,13 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 // FEATURE: custom immutable type
-// A snapshot of the match (e.g. at half time) that later events cannot change.
-// The rules followed to make this class immutable:
-//   1. the class is final, so no subclass can add mutable behaviour
-//   2. every field is private and final
-//   3. there are no setters
-//   4. mutable inputs (the arrays and the list) are copied on the way IN
-//   5. mutable state is copied on the way OUT
+// final class, private final fields, no setters, copies in and out
 public final class MatchSummary {
 
     private final String homeName;          // String is immutable

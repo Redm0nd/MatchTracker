@@ -226,9 +226,8 @@ public class MatchTracker {
         MatchEvent last = timeline.remove(timeline.size() - 1);
         Team team = team(last.side());
 
-        // FEATURE: pattern matching in switch (type patterns and a 'when' guard).
-        // MatchEvent is a sealed class, so the compiler knows these cases cover everything:
-        // no 'default' is needed, and adding a fourth event type would be a compile error here.
+        // FEATURE: pattern matching in switch (type patterns and a guard)
+        // MatchEvent is sealed, so no default is needed.
         switch (last) {
             case GoalEvent goal -> score = score.minusGoal(goal.side());
             case CardEvent card when card.colour() == CardColour.RED -> team.removeSendOff(card.shirtNumber());

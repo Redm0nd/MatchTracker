@@ -25,9 +25,8 @@ import matchtracker.model.Team;
 import matchtracker.service.MatchConsole;
 import matchtracker.service.MatchTracker;
 
-// Runs every user story in order with sample data. Each story prints its own heading.
-// Lines starting with ">" are commands, exactly as they would be typed during a game.
-// Lines in (brackets) show the demo clock being moved forward.
+// Runs every user story in order with sample data.
+// Lines starting with ">" are commands as they would be typed during a game.
 public final class Demo {
 
     private static final DateTimeFormatter CLOCK_TIME = DateTimeFormatter.ofPattern("HH:mm");
@@ -299,9 +298,7 @@ public final class Demo {
         var side = Side.AWAY;
         Predicate<MatchEvent> forSide = event -> event.side() == side;
         // side = Side.HOME;
-        // ^ Uncommenting that line gives: "local variables referenced from a lambda expression
-        //   must be final or effectively final". The lambda captures the VALUE of the variable,
-        //   so Java does not allow the variable to change afterwards.
+        // ^ uncomment and it will not compile: must be final or effectively final
 
         // FINAL: declared final explicitly, so it can also be used inside a lambda.
         final Half first = Half.FIRST;

@@ -6,9 +6,8 @@ import matchtracker.model.Team;
 import matchtracker.service.MatchConsole;
 import matchtracker.service.MatchTracker;
 
-// MatchTracker - keeps the score, stats and timeline of a football match as it is played.
-//   java --enable-preview -cp out matchtracker.Main         live mode: type commands during a game
-//   java --enable-preview -cp out matchtracker.Main demo    runs every user story with sample data
+// MatchTracker - tracks the score, stats and timeline of a football match.
+// Run with no arguments for live mode, or "demo" to run every user story.
 public class Main {
 
     public static void main(String[] args) {

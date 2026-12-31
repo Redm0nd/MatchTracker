@@ -1,8 +1,7 @@
 package matchtracker.model;
 
-// FEATURE: sealed class - only the three classes named after 'permits' may extend it
+// FEATURE: sealed class - only the three classes after 'permits' may extend it
 // FEATURE: inheritance (this is the superclass)
-// Events never change once created: every field is final and there are no setters.
 public abstract sealed class MatchEvent implements Describable
         permits GoalEvent, CardEvent, StatEvent {
 

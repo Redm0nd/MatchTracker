@@ -3,8 +3,7 @@ package matchtracker.model;
 import matchtracker.exceptions.MatchStateException;
 
 // FEATURE: record
-// A point in the match. The half is needed as well as the minute because of additional time:
-// minute 47 of the FIRST half is 45+2', but minute 47 of the SECOND half is just 47'.
+// Minute 47 can be 45+2' (first half) or 47' (second half), so the half is stored too.
 public record MatchTime(Half half, int minute) implements Comparable<MatchTime> {
 
     public static final int MAX_ADDED = 30;
