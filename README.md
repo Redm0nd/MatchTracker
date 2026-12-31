@@ -85,7 +85,7 @@ Without it the time is taken from the match clock.
 | US11 | Filter the timeline | lambdas (Predicate), final / effectively final, method references |
 | US12 | Java 27 | JEP 532 primitive types in patterns, instanceof and switch; JEP 531 lazy constants |
 
-## Where each feature is
+## How to find each feature
 
 Search the source for `FEATURE:` to jump to each one.
 
