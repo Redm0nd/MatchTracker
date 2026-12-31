@@ -107,3 +107,7 @@ Search the source for `FEATURE:` to jump to each one.
 | LVTI, lambdas, effectively final, method references, call-by-value | `Demo.java` |
 | A clock the demo can move forward (extends `java.time.Clock`) | `DemoClock.java` |
 | Java 27 preview features | `java27/Java27Features.java` |
+
+## UML
+
+Class diagram is in [UML.md](UML.md).
