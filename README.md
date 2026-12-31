@@ -1,10 +1,21 @@
 # MatchTracker
 
+Project for OOP1 in MSc Software Design with Cloud Native Computing TUS 2026/2027
+
+## What is it?
+
 A console application for tracking a football match as it is played: goals, cards, free kicks,
 throw-ins, corners and other stats, with a live stats table, a timeline and undo.
 Clubs and players in the demo are made up.
 
-## Running it
+## Why did I pick this?
+I love football! I am an assistant referee in the League of Ireland and this was fun to implement all the features in Java 
+
+## How to run
+
+Couple of ways here --> You can run in a traditional java sense or use the `run.sh` script below. 
+
+Obviously needs Java 27 for all the features. 
 
 Needs JDK 27 (`java -version` should show 27).
 
